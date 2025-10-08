@@ -309,7 +309,7 @@ const CountryPieChart: React.FC = () => {
             boxShadow: 3, p: 1, mt: 3, height: 380, display: 'flex', flexDirection: 'column' 
         }}>
             <Typography variant="h6" sx={{ p: 1 }}> Users by Country </Typography>
-            <Box sx={{ flexGrow: 1, position: 'relative' }}>
+            <Box sx={{ flexGrow: 1, position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <PieChart
                     series={[
                         {
@@ -323,21 +323,25 @@ const CountryPieChart: React.FC = () => {
                     height={300}
                     slotProps={{
                         legend: {
-                            // align with library types: use 'vertical' and start/end positions
-                            direction: 'vertical', position: { vertical: 'bottom', horizontal: 'start' },
-                            itemMarkHeight: 10, itemMarkWidth: 10,
-                            itemContent: (params: any) => (
-                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                                    <span style={{ fontSize: '1.2em' }}>{countryFlags[params.label] || '❓'}</span>
-                                    <Typography variant="body2">{params.label} - {params.value}%</Typography>
-                                </Box>
-                            ),
+                            // keep only supported legend options here
+                            direction: 'vertical',
                         },
                     }}
                 >
                     <text x="50%" y="45%" textAnchor="middle" dominantBaseline="middle" fill={theme.palette.text.primary} style={{ fontSize: '1.8em', fontWeight: 'bold' }}> 234.3k </text>
                     <text x="50%" y="55%" textAnchor="middle" dominantBaseline="middle" fill={theme.palette.text.secondary} style={{ fontSize: '0.9em' }}> Total Users </text>
                 </PieChart>
+
+                {/* Custom legend rendered below the chart to avoid using unsupported slot props */}
+                <Box sx={{ mt: 1, width: '100%', px: 2, display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+                    {newPieData.map(item => (
+                        <Box key={item.id} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                            <Box sx={{ width: 12, height: 12, bgcolor: item.color, borderRadius: 1 }} />
+                            <Typography variant="body2" sx={{ flexGrow: 1 }}>{countryFlags[item.label] || '❓'} {item.label}</Typography>
+                            <Typography variant="caption" sx={{ color: theme.palette.text.secondary }}>{item.value}%</Typography>
+                        </Box>
+                    ))}
+                </Box>
             </Box>
         </Card>
     );

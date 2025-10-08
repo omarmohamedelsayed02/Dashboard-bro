@@ -164,7 +164,7 @@ const FeedbackForm: React.FC = () => {
                 <Grid container spacing={4}>
                     
                     {/* Feedback Type & Subject */}
-                    <Grid xs={12} md={6}> {/* تم التعديل هنا */}
+                    <Grid> {/* تم التعديل هنا */}
                         <TextField
                             select
                             fullWidth
@@ -184,7 +184,7 @@ const FeedbackForm: React.FC = () => {
                         </TextField>
                     </Grid>
 
-                    <Grid xs={12} md={6} component="div"> {/* تم التعديل هنا */}
+                    <Grid component="div"> {/* تم التعديل هنا */}
                         <TextField
                             fullWidth
                             label="Subject / Title"
@@ -196,7 +196,7 @@ const FeedbackForm: React.FC = () => {
                     </Grid>
 
                     {/* Star Rating */}
-                    <Grid xs={12}> {/* تم التعديل هنا */}
+                    <Grid> {/* تم التعديل هنا */}
                         <Stack direction="row" spacing={2} alignItems="center">
                             <Typography variant="subtitle1" fontWeight={600} color="text.secondary">
                                 Rate Your Experience:
@@ -212,7 +212,7 @@ const FeedbackForm: React.FC = () => {
                     </Grid>
 
                     {/* Details Textarea */}
-                    <Grid xs={12} component="div"> {/* تم التعديل هنا */}
+                    <Grid component="div"> {/* تم التعديل هنا */}
                         <TextField
                             fullWidth
                             label="Detailed Description"
@@ -225,7 +225,7 @@ const FeedbackForm: React.FC = () => {
                     </Grid>
 
                     {/* Submission Button */}
-                    <Grid xs={12} sx={{ textAlign: 'right', mt: 2 }}> {/* تم التعديل هنا */}
+                    <Grid sx={{ textAlign: 'right', mt: 2 }}> {/* تم التعديل هنا */}
                         <Button 
                             variant="contained" 
                             color="primary" 
@@ -278,7 +278,7 @@ const Feedback: React.FC = () => {
             <Grid container spacing={4}>
                 
                 {/* العمود الأيمن: التقييم الإجمالي ونموذج إرسال الآراء */}
-                <Grid xs={12} lg={4}> {/* تم التعديل هنا */}
+                <Grid> {/* تم التعديل هنا */}
                     <Stack spacing={4}>
                         <OverallRatings />
                         <Paper elevation={1} sx={{ p: 3, borderRadius: 2, bgcolor: 'background.default' }}>
@@ -299,7 +299,7 @@ const Feedback: React.FC = () => {
                 </Grid>
 
                 {/* العمود الأوسط والأيسر: آراء العملاء ونموذج إرسال الآراء */}
-                <Grid xs={12} lg={8}> {/* تم التعديل هنا */}
+                <Grid > {/* تم التعديل هنا */}
                     <Stack spacing={4}>
                         
                         {/* قسم آراء العملاء */}
@@ -309,7 +309,7 @@ const Feedback: React.FC = () => {
                             </Typography>
                             <Grid container spacing={3}>
                                 {reviewsData.map((review, index) => (
-                                    <Grid xs={12} md={4} key={index}> {/* تم التعديل هنا */}
+                                    <Grid key={index}> {/* تم التعديل هنا */}
                                         <CustomerReviewCard review={review} />
                                     </Grid>
                                 ))}

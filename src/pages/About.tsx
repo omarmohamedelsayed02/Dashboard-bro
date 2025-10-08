@@ -3,7 +3,8 @@ import * as React from 'react';
 import { 
     Box, 
     Typography, 
-    Paper, 
+    Paper,
+    Grid, 
     Stack,
     Breadcrumbs,
     useTheme,
@@ -14,7 +15,6 @@ import AnalyticsIcon from '@mui/icons-material/Analytics'; // New Icon for Data
 import SecurityIcon from '@mui/icons-material/Security'; // New Icon for Security
 import IntegrationInstructionsIcon from '@mui/icons-material/IntegrationInstructions'; // New Icon for Integration
 import HandshakeIcon from '@mui/icons-material/Handshake'; // New Icon for Partnership
-import Grid from '@mui/material/Grid';
 
 // ----------------------------------------------------
 // 1. Feature Card Component
@@ -112,7 +112,7 @@ const About: React.FC = () => {
                         Our commitment is to provide a robust environment for managing your core business information smoothly.
                     </Typography>
                     <Grid container spacing={4}>  
-                        <Grid item xs={12} md={6}>
+                        <Grid>
                             <FeatureCard
                                 icon={<AnalyticsIcon fontSize="large" color="action" />}
                                 title="Streamlined Data Entry & Management"
@@ -120,7 +120,7 @@ const About: React.FC = () => {
                             />
                         </Grid>
                         
-                        <Grid item xs={12} md={6}>
+                        <Grid>
                             <FeatureCard
                                 icon={<SecurityIcon fontSize="large" color="action" />}
                                 title="Advanced Security & Access Control"
@@ -128,14 +128,14 @@ const About: React.FC = () => {
                             />
                         </Grid>
                         
-                        <Grid item xs={12} md={6}>
+                        <Grid>
                             <FeatureCard
                                 icon={<IntegrationInstructionsIcon fontSize="large" color="action" />}
                                 title="Seamless Integration Capabilities"
                                 description="Designed for interoperability, our platform can be easily integrated with your existing business systems (via API or custom hooks) to maintain a unified data landscape."
                             />
                         </Grid>
-                        <Grid item xs={12} md={6}>
+                        <Grid>
                             <FeatureCard
                                 icon={<HandshakeIcon fontSize="large" color="action" />}
                                 title="Dedicated Support & Scalability"

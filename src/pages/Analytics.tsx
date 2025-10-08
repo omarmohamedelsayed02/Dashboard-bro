@@ -1,4 +1,5 @@
 // src/pages/Analytics.tsx
+
 import * as React from 'react';
 import Grid from '@mui/material/Grid';
 import { 
@@ -40,7 +41,7 @@ const data = {
         { value: 25, label: 'Mobile' },
         { value: 10, label: 'Tablet' }
     ],
-    bounceRate: [38, 35, 42, 33, 31, 29], // ✅ Fix
+    bounceRate: [38, 35, 42, 33, 31, 29], 
 };
 
 // Filter Button
@@ -110,7 +111,7 @@ const Analytics: React.FC = () => {
                 📈 In-Depth Performance Analytics
             </Typography>
 
-            {/* KPIs */}
+            {/* KPIs - Grid Container */}
             <Grid container spacing={3} sx={{ mb: 4 }}>
                 {[
                     { label: "Total Visitors", value: "42,300", color: theme.palette.info.main },
@@ -118,7 +119,7 @@ const Analytics: React.FC = () => {
                     { label: "Avg. Conversion", value: "4.8%", color: theme.palette.warning.main },
                     { label: "Active Campaigns", value: "12", color: theme.palette.error.main },
                 ].map((kpi, index) => (
-                    <Grid item xs={12} sm={6} md={3} key={index}>
+                    <Grid component="div" key={index}> {/* ✅ عنصر Grid الابن مُصحَّح */}
                         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: index * 0.1 }}>
                             <Paper elevation={3} sx={{ p: 3, textAlign: "center" }}>
                                 <Typography variant="h6" sx={{ fontWeight: 600, color: kpi.color }}>
@@ -132,122 +133,126 @@ const Analytics: React.FC = () => {
                     </Grid>
                 ))}
             </Grid>
+            
+            {/* Charts Section Container */}
+            <Grid container spacing={3}>
+                
+                {/* 1. Revenue & Engagement */}
+                <Grid component="div"> {/* ✅ عنصر Grid الابن مُصحَّح */}
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+                        <Paper elevation={4} sx={{ p: 3, mb: 4 }}>
+                            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+                                <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                                    💸 Revenue & Engagement Trends
+                                </Typography>
+                                <DynamicFilterButton currentPeriod={period} onSelect={setPeriod} />
+                            </Box>
+                            <Divider sx={{ mb: 3 }} />
+                            <LineChart
+                                series={[{ data: chartData, label: 'Revenue ($k)', color: theme.palette.success.main }]}
+                                xAxis={[{ scaleType: 'point', data: chartLabels }]}
+                                height={400}
+                                margin={{ left: 60, right: 10 }}
+                                sx={{ direction: 'ltr' }}
+                            />
+                        </Paper>
+                    </motion.div>
+                </Grid>
 
-            {/* 1. Revenue & Engagement */}
-            <Grid item xs={12}>
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                    <Paper elevation={4} sx={{ p: 3, mb: 4 }}>
-                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-                            <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                                💸 Revenue & Engagement Trends
+                {/* 2. Acquisition & Devices */}
+                <Grid  component="div"> {/* ✅ عنصر Grid الابن مُصحَّح */}
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+                        <Paper elevation={4} sx={{ p: 3, mb: 4 }}>
+                            <Typography variant="h6" sx={{ fontWeight: 600, mb: 3 }}>
+                                🎯 User Acquisition & Device Split
                             </Typography>
-                            <DynamicFilterButton currentPeriod={period} onSelect={setPeriod} />
-                        </Box>
-                        <Divider sx={{ mb: 3 }} />
-                        <LineChart
-                            series={[{ data: chartData, label: 'Revenue ($k)', color: theme.palette.success.main }]}
-                            xAxis={[{ scaleType: 'point', data: chartLabels }]}
-                            height={400}
-                            margin={{ left: 60, right: 10 }}
-                            sx={{ direction: 'ltr' }}
-                        />
-                    </Paper>
-                </motion.div>
-            </Grid>
-
-            {/* 2. Acquisition & Devices */}
-            <Grid item xs={12}>
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                    <Paper elevation={4} sx={{ p: 3, mb: 4 }}>
-                        <Typography variant="h6" sx={{ fontWeight: 600, mb: 3 }}>
-                            🎯 User Acquisition & Device Split
-                        </Typography>
-                        <Divider sx={{ mb: 3 }} />
-                        <Grid container spacing={3}>
-                            <Grid item xs={12} md={6}>
-                                <PieChart
-                                    series={[{ 
-                                        data: [
-                                            { value: 450, label: 'Organic Search', color: theme.palette.primary.main },
-                                            { value: 250, label: 'Paid Ads', color: theme.palette.warning.main },
-                                            { value: 150, label: 'Social Media', color: theme.palette.info.main },
-                                            { value: 100, label: 'Direct/Referral', color: theme.palette.error.main },
-                                        ],
-                                        innerRadius: 60,
-                                        outerRadius: 160,
-                                        paddingAngle: 3,
-                                    }]}
-                                    height={400}
-                                    width={500}
-                                />
+                            <Divider sx={{ mb: 3 }} />
+                            <Grid container spacing={3}> {/* Grid داخلي (Container) */}
+                                <Grid component="div"> {/* ✅ عنصر Grid الابن مُصحَّح */}
+                                    <PieChart
+                                        series={[{ 
+                                            data: [
+                                                { value: 450, label: 'Organic Search', color: theme.palette.primary.main },
+                                                { value: 250, label: 'Paid Ads', color: theme.palette.warning.main },
+                                                { value: 150, label: 'Social Media', color: theme.palette.info.main },
+                                                { value: 100, label: 'Direct/Referral', color: theme.palette.error.main },
+                                            ],
+                                            innerRadius: 60,
+                                            outerRadius: 160,
+                                            paddingAngle: 3,
+                                        }]}
+                                        height={400}
+                                        width={500}
+                                    />
+                                </Grid>
+                                <Grid component="div"> {/* ✅ عنصر Grid الابن مُصحَّح */}
+                                    <BarChart
+                                        series={[{ data: data.devices.map(d => d.value), label: 'Usage (%)', color: theme.palette.primary.light }]}
+                                        xAxis={[{ scaleType: 'band', data: data.devices.map(d => d.label) }]}
+                                        height={400}
+                                        margin={{ top: 10, bottom: 40, left: 40 }}
+                                    />
+                                </Grid>
                             </Grid>
-                            <Grid item xs={12} md={6}>
-                                <BarChart
-                                    series={[{ data: data.devices.map(d => d.value), label: 'Usage (%)', color: theme.palette.primary.light }]}
-                                    xAxis={[{ scaleType: 'band', data: data.devices.map(d => d.label) }]}
-                                    height={400}
-                                    margin={{ top: 10, bottom: 40, left: 40 }}
-                                />
-                            </Grid>
-                        </Grid>
-                    </Paper>
-                </motion.div>
-            </Grid>
+                        </Paper>
+                    </motion.div>
+                </Grid>
 
-            {/* 3. LTV & Scatter */}
-            <Grid item xs={12}>
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                    <Paper elevation={4} sx={{ p: 3, mb: 4 }}>
-                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                                💰 LTV vs. Total Cost & Scatter Analysis
+                {/* 3. LTV & Scatter */}
+                <Grid component="div"> {/* ✅ عنصر Grid الابن مُصحَّح */}
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+                        <Paper elevation={4} sx={{ p: 3, mb: 4 }}>
+                            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                                    💰 LTV vs. Total Cost & Scatter Analysis
+                                </Typography>
+                                <IconButton onClick={handleRefresh} title="Refresh Data" color="primary">
+                                    <RefreshIcon />
+                                </IconButton>
+                            </Box>
+                            <Divider sx={{ mb: 3 }} />
+                            <ScatterChart
+                                series={[{ data: scatterData.map(d => ({ x: d.x, y: d.y, id: d.id })) }]}
+                                xAxis={[{ label: 'Total Acquisition Cost ($)' }]}
+                                yAxis={[{ label: 'Customer Lifetime Value ($)' }]}
+                                height={400}
+                                margin={{ top: 30, right: 30, bottom: 50, left: 60 }}
+                            />
+                        </Paper>
+                    </motion.div>
+                </Grid>
+
+                {/* 4. Campaign & Bounce Rate */}
+                <Grid component="div"> {/* ✅ عنصر Grid الابن مُصحَّح */}
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+                        <Paper elevation={4} sx={{ p: 3, mb: 4 }}>
+                            <Typography variant="h6" sx={{ fontWeight: 600, mb: 3 }}>
+                                📊 Campaign Performance & Bounce Rate
                             </Typography>
-                            <IconButton onClick={handleRefresh} title="Refresh Data" color="primary">
-                                <RefreshIcon />
-                            </IconButton>
-                        </Box>
-                        <Divider sx={{ mb: 3 }} />
-                        <ScatterChart
-                            series={[{ data: scatterData.map(d => ({ x: d.x, y: d.y, id: d.id })) }]}
-                            xAxis={[{ label: 'Total Acquisition Cost ($)' }]}
-                            yAxis={[{ label: 'Customer Lifetime Value ($)' }]}
-                            height={400}
-                            margin={{ top: 30, right: 30, bottom: 50, left: 60 }}
-                        />
-                    </Paper>
-                </motion.div>
-            </Grid>
-
-            {/* 4. Campaign & Bounce Rate */}
-            <Grid item xs={12}>
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                    <Paper elevation={4} sx={{ p: 3, mb: 4 }}>
-                        <Typography variant="h6" sx={{ fontWeight: 600, mb: 3 }}>
-                            📊 Campaign Performance & Bounce Rate
-                        </Typography>
-                        <Divider sx={{ mb: 3 }} />
-                        <Grid container spacing={3}>
-                            <Grid item xs={12} md={6}>
-                                <BarChart
-                                    series={[
-                                        { data: [50, 65, 40], label: 'Conversion Rate (%)', color: theme.palette.info.main },
-                                        { data: [30, 45, 55], label: 'Avg. Revenue ($k)', color: theme.palette.error.main },
-                                    ]}
-                                    xAxis={[{ scaleType: 'band', data: ['Campaign A', 'Campaign B', 'Campaign C'] }]}
-                                    height={400}
-                                />
+                            <Divider sx={{ mb: 3 }} />
+                            <Grid container spacing={3}> {/* Grid داخلي (Container) */}
+                                <Grid component="div"> {/* ✅ عنصر Grid الابن مُصحَّح */}
+                                    <BarChart
+                                        series={[
+                                            { data: [50, 65, 40], label: 'Conversion Rate (%)', color: theme.palette.info.main },
+                                            { data: [30, 45, 55], label: 'Avg. Revenue ($k)', color: theme.palette.error.main },
+                                        ]}
+                                        xAxis={[{ scaleType: 'band', data: ['Campaign A', 'Campaign B', 'Campaign C'] }]}
+                                        height={400}
+                                    />
+                                </Grid>
+                                <Grid component="div"> {/* ✅ عنصر Grid الابن مُصحَّح */}
+                                    <LineChart
+                                        series={[{ data: data.bounceRate, label: 'Bounce Rate (%)', color: theme.palette.warning.main }]}
+                                        xAxis={[{ scaleType: 'point', data: data.months }]}
+                                        height={400}
+                                        margin={{ left: 50, right: 10 }}
+                                    />
+                                </Grid>
                             </Grid>
-                            <Grid item xs={12} md={6} component='div'>
-                                <LineChart
-                                    series={[{ data: data.bounceRate, label: 'Bounce Rate (%)', color: theme.palette.warning.main }]}
-                                    xAxis={[{ scaleType: 'point', data: data.months }]}
-                                    height={400}
-                                    margin={{ left: 50, right: 10 }}
-                                />
-                            </Grid>
-                        </Grid>
-                    </Paper>
-                </motion.div>
+                        </Paper>
+                    </motion.div>
+                </Grid>
             </Grid>
         </Box>
     );

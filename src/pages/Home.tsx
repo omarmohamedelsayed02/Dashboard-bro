@@ -22,12 +22,12 @@ export const HomePage: React.FC = () => {
 </Breadcrumbs>
             
             <Grid container spacing={3}>
-                <Grid item xs={12}>
+                <Grid>
                     {/* عرض الـ Stats Cards */}
                     <StatsCards />
                 </Grid>
                 
-                <Grid item xs={12}>
+                <Grid>
                     {/* عرض الجزء الجانبي للتحليلات (الرسوم البيانية) */}
                     <PageAnalyticsSidebar />
                 </Grid>

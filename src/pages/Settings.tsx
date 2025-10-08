@@ -84,15 +84,15 @@ const UserProfileSection: React.FC = () => {
 
             {/* البيانات الأساسية */}
             <Grid container spacing={2} sx={{ flexGrow: 1, width: { xs: '100%', md: 'auto' , minWidth:'800px', } }}>
-                <Grid component="div" item xs={12} sm={6}>
+                <Grid component="div">
                     <Typography variant="subtitle2" color="text.secondary">Email Address</Typography>
                     <Typography variant="body1" sx={{ fontWeight: 600 }}>{user.email}</Typography>
                 </Grid>
-                <Grid component="div" item xs={12} sm={6}>
+                <Grid component="div">
                     <Typography variant="subtitle2" color="text.secondary">Phone Number</Typography>
                     <Typography variant="body1" sx={{ fontWeight: 600 }}>{user.phone}</Typography>
                 </Grid>
-                <Grid component="div" item xs={12}>
+                <Grid component="div">
                     <Typography variant="subtitle2" color="text.secondary">Joined Date</Typography>
                     <Typography variant="body1" sx={{ fontWeight: 600 }}>{user.joinedDate}</Typography>
                 </Grid>
@@ -134,7 +134,7 @@ const AccountSettingsForm: React.FC = () => {
             <Grid component="div" container spacing={3}>
                 
                 {/* الاسم الكامل */}
-                <Grid component="div" item xs={12} md={6}>
+                <Grid component="div">
                     <TextField
                         fullWidth
                         label="Full Name"
@@ -146,7 +146,7 @@ const AccountSettingsForm: React.FC = () => {
                 </Grid>
 
                 {/* البريد الإلكتروني */}
-                <Grid component="div" item xs={12} md={6}>
+                <Grid component="div">
                     <TextField
                         fullWidth
                         label="Email Address"
@@ -159,7 +159,7 @@ const AccountSettingsForm: React.FC = () => {
                 </Grid>
 
                 {/* تغيير كلمة المرور */}
-                <Grid component="div" item xs={12}>
+                <Grid component="div">
                     <Button 
                         variant="outlined" 
                         color="secondary" 
@@ -172,7 +172,7 @@ const AccountSettingsForm: React.FC = () => {
                 </Grid>
 
                 {/* زر الحفظ */}
-                <Grid component="div" item xs={12} sx={{ mt: 2, textAlign: 'right' }}>
+                <Grid component="div" sx={{ mt: 2, textAlign: 'right' }}>
                     <Button 
                         variant="contained" 
                         startIcon={<SaveIcon />} 
@@ -212,7 +212,7 @@ const GeneralSettingsForm: React.FC = () => {
             <Grid component="div" container spacing={3} alignItems="center">
                 
                 {/* تفعيل الإشعارات */}
-                <Grid component="div" item xs={12} md={6}>
+                <Grid component="div">
                     <FormControlLabel
                         control={
                             <Switch 
@@ -231,7 +231,7 @@ const GeneralSettingsForm: React.FC = () => {
                 </Grid>
 
                 {/* اللغة */}
-                <Grid component="div" item xs={12} md={6}>
+                <Grid component="div">
                     <Stack direction="row" spacing={2} alignItems="center">
                         <LanguageIcon color="info" />
                         <FormControl sx={{ minWidth: 200 }} size="small">
@@ -249,7 +249,7 @@ const GeneralSettingsForm: React.FC = () => {
                 </Grid>
 
                 {/* زر الحفظ */}
-                <Grid component="div" item xs={12} sx={{ mt: 3, textAlign: 'right' }}>
+                <Grid component="div" sx={{ mt: 3, textAlign: 'right' }}>
                     <Button 
                         variant="contained" 
                         startIcon={<SaveIcon />} 

@@ -335,7 +335,7 @@ const Tasks: React.FC = () => {
         >
             <Grid container spacing={3} sx={{ mb: 4 }}>
                 {/* ديف 1: Open Tasks */}
-                <Grid item xs={12} sm={6} md={3}>
+                <Grid>
                     <StatBox 
                         title="Open Tasks" 
                         count={openCount} 
@@ -345,7 +345,7 @@ const Tasks: React.FC = () => {
                 </Grid>
 
                 {/* ديف 2: In Progress Tasks */}
-                <Grid item xs={12} sm={6} md={3}>
+                <Grid>
                     <StatBox 
                         title="In Progress" 
                         count={inProgressCount} 
@@ -355,7 +355,7 @@ const Tasks: React.FC = () => {
                 </Grid>
 
                 {/* ديف 3: Completed Tasks */}
-                <Grid item xs={12} sm={6} md={3}>
+                <Grid >
                     <StatBox 
                         title="Completed Tasks" 
                         count={completedCount} 
@@ -365,7 +365,7 @@ const Tasks: React.FC = () => {
                 </Grid>
 
                 {/* ديف 4: Blocked Tasks */}
-                <Grid item xs={12} sm={6} md={3}>
+                <Grid>
                     <StatBox 
                         title="Blocked Tasks" 
                         count={blockedCount} 
