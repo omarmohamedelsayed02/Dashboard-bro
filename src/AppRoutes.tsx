@@ -15,7 +15,6 @@ import TasksPage from './pages/Tasks';
 import SettingsPage from './pages/Settings'; 
 import AboutPage from './pages/About'; 
 import FeedbackPage from './pages/Feedback'; 
-import NotFoundPage from './pages/NotFound'; 
 
 
 // 1. 💡 PageWrapper: المكون المسؤول عن تطبيق الانيميشن على الصفحات
@@ -101,12 +100,6 @@ const AppRoutes: React.FC = () => {
                     <Route 
                         path="/feedback" 
                         element={<PageWrapper pageKey="feedback" animation={flip}> <FeedbackPage /> </PageWrapper>} 
-                    />
-
-                    {/* 404 */}
-                    <Route 
-                        path="*" 
-                        element={<PageWrapper pageKey="404" animation={fadeIn}> <NotFoundPage /> </PageWrapper>} 
                     />
                 </Routes>
             </AnimatePresence>

@@ -1,9 +1,9 @@
 // src/pages/Analytics.tsx
 import * as React from 'react';
+import Grid from '@mui/material/Grid';
 import { 
     Box, 
     Typography, 
-    Grid, 
     Paper, 
     Button, 
     useTheme, 
@@ -237,7 +237,7 @@ const Analytics: React.FC = () => {
                                     height={400}
                                 />
                             </Grid>
-                            <Grid item xs={12} md={6}>
+                            <Grid item xs={12} md={6} component='div'>
                                 <LineChart
                                     series={[{ data: data.bounceRate, label: 'Bounce Rate (%)', color: theme.palette.warning.main }]}
                                     xAxis={[{ scaleType: 'point', data: data.months }]}

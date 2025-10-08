@@ -8,7 +8,6 @@ import {
     useTheme, 
     Breadcrumbs,
     TextField,
-    Grid,
     Switch,
     FormControlLabel,
     Divider,
@@ -20,6 +19,7 @@ import {
     Avatar,
     IconButton,
 } from '@mui/material';
+import Grid from '@mui/material/Grid';
 // Icons
 import SettingsIcon from '@mui/icons-material/Settings';
 import SaveIcon from '@mui/icons-material/Save';
@@ -84,15 +84,15 @@ const UserProfileSection: React.FC = () => {
 
             {/* البيانات الأساسية */}
             <Grid container spacing={2} sx={{ flexGrow: 1, width: { xs: '100%', md: 'auto' , minWidth:'800px', } }}>
-                <Grid item xs={12} sm={6}>
+                <Grid component="div" item xs={12} sm={6}>
                     <Typography variant="subtitle2" color="text.secondary">Email Address</Typography>
                     <Typography variant="body1" sx={{ fontWeight: 600 }}>{user.email}</Typography>
                 </Grid>
-                <Grid item xs={12} sm={6}>
+                <Grid component="div" item xs={12} sm={6}>
                     <Typography variant="subtitle2" color="text.secondary">Phone Number</Typography>
                     <Typography variant="body1" sx={{ fontWeight: 600 }}>{user.phone}</Typography>
                 </Grid>
-                <Grid item xs={12}>
+                <Grid component="div" item xs={12}>
                     <Typography variant="subtitle2" color="text.secondary">Joined Date</Typography>
                     <Typography variant="body1" sx={{ fontWeight: 600 }}>{user.joinedDate}</Typography>
                 </Grid>
@@ -100,8 +100,8 @@ const UserProfileSection: React.FC = () => {
         </Paper>
     );
 };
-
-
+    
+    
 // ----------------------------------------------------
 // 2. مكون إعدادات الحساب (Account Settings Form)
 // ----------------------------------------------------
@@ -131,10 +131,10 @@ const AccountSettingsForm: React.FC = () => {
                     Update Account Details
                 </Typography>
             </Box>
-            <Grid container spacing={3}>
+            <Grid component="div" container spacing={3}>
                 
                 {/* الاسم الكامل */}
-                <Grid item xs={12} md={6}>
+                <Grid component="div" item xs={12} md={6}>
                     <TextField
                         fullWidth
                         label="Full Name"
@@ -146,7 +146,7 @@ const AccountSettingsForm: React.FC = () => {
                 </Grid>
 
                 {/* البريد الإلكتروني */}
-                <Grid item xs={12} md={6}>
+                <Grid component="div" item xs={12} md={6}>
                     <TextField
                         fullWidth
                         label="Email Address"
@@ -159,7 +159,7 @@ const AccountSettingsForm: React.FC = () => {
                 </Grid>
 
                 {/* تغيير كلمة المرور */}
-                <Grid item xs={12}>
+                <Grid component="div" item xs={12}>
                     <Button 
                         variant="outlined" 
                         color="secondary" 
@@ -172,7 +172,7 @@ const AccountSettingsForm: React.FC = () => {
                 </Grid>
 
                 {/* زر الحفظ */}
-                <Grid item xs={12} sx={{ mt: 2, textAlign: 'right' }}>
+                <Grid component="div" item xs={12} sx={{ mt: 2, textAlign: 'right' }}>
                     <Button 
                         variant="contained" 
                         startIcon={<SaveIcon />} 
@@ -209,10 +209,10 @@ const GeneralSettingsForm: React.FC = () => {
                     Application Preferences
                 </Typography>
             </Box>
-            <Grid container spacing={3} alignItems="center">
+            <Grid component="div" container spacing={3} alignItems="center">
                 
                 {/* تفعيل الإشعارات */}
-                <Grid item xs={12} md={6}>
+                <Grid component="div" item xs={12} md={6}>
                     <FormControlLabel
                         control={
                             <Switch 
@@ -231,7 +231,7 @@ const GeneralSettingsForm: React.FC = () => {
                 </Grid>
 
                 {/* اللغة */}
-                <Grid item xs={12} md={6}>
+                <Grid component="div" item xs={12} md={6}>
                     <Stack direction="row" spacing={2} alignItems="center">
                         <LanguageIcon color="info" />
                         <FormControl sx={{ minWidth: 200 }} size="small">
@@ -249,7 +249,7 @@ const GeneralSettingsForm: React.FC = () => {
                 </Grid>
 
                 {/* زر الحفظ */}
-                <Grid item xs={12} sx={{ mt: 3, textAlign: 'right' }}>
+                <Grid component="div" item xs={12} sx={{ mt: 3, textAlign: 'right' }}>
                     <Button 
                         variant="contained" 
                         startIcon={<SaveIcon />} 

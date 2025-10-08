@@ -201,7 +201,7 @@ const InteractiveDatePicker: React.FC = () => {
                     console.log('Selected New Date:', newValue);
                 }}
                 slotProps={{
-                    popper: { anchorReference: 'anchorEl', anchorEl: iconButtonRef.current, placement: 'bottom', disablePortal: true, sx: { zIndex: 1400 } },
+                    popper: { anchorEl: iconButtonRef.current, placement: 'bottom', disablePortal: true, sx: { zIndex: 1400 } },
                 }}
                 slots={{ 
                     field: () => (

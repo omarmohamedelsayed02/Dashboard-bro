@@ -4,9 +4,7 @@ import {
     Box, 
     Typography, 
     Paper, 
-    Grid,
     Stack,
-    Divider,
     Breadcrumbs,
     useTheme,
 } from '@mui/material';
@@ -16,6 +14,7 @@ import AnalyticsIcon from '@mui/icons-material/Analytics'; // New Icon for Data
 import SecurityIcon from '@mui/icons-material/Security'; // New Icon for Security
 import IntegrationInstructionsIcon from '@mui/icons-material/IntegrationInstructions'; // New Icon for Integration
 import HandshakeIcon from '@mui/icons-material/Handshake'; // New Icon for Partnership
+import Grid from '@mui/material/Grid';
 
 // ----------------------------------------------------
 // 1. Feature Card Component
@@ -112,8 +111,7 @@ const About: React.FC = () => {
                     <Typography variant="body1" color="text.secondary" sx={{ mb: 4, textAlign: 'center' }}>
                         Our commitment is to provide a robust environment for managing your core business information smoothly.
                     </Typography>
-                    <Grid container spacing={4}>
-                        
+                    <Grid container spacing={4}>  
                         <Grid item xs={12} md={6}>
                             <FeatureCard
                                 icon={<AnalyticsIcon fontSize="large" color="action" />}
@@ -137,7 +135,6 @@ const About: React.FC = () => {
                                 description="Designed for interoperability, our platform can be easily integrated with your existing business systems (via API or custom hooks) to maintain a unified data landscape."
                             />
                         </Grid>
-                        
                         <Grid item xs={12} md={6}>
                             <FeatureCard
                                 icon={<HandshakeIcon fontSize="large" color="action" />}
@@ -145,6 +142,7 @@ const About: React.FC = () => {
                                 description="We provide dedicated technical support and a highly scalable infrastructure that grows with your company, ensuring smooth performance even as your data volume expands."
                             />
                         </Grid>
+                    
                     </Grid>
                 </Box>
                 

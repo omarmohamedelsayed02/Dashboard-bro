@@ -8,8 +8,6 @@ import Divider from "@mui/material/Divider";
 import { LineChart } from "@mui/x-charts/LineChart"; 
 import { PieChart } from "@mui/x-charts/PieChart"; 
 import { useTheme } from "@mui/material/styles";
-import {Routes, Route , BrowserRouter , Router} from 'react-router-dom'
-
 // ----------------------------------------------------
 // 1. تعريف وتوليد البيانات (شامل ومكتمل)
 // ----------------------------------------------------
@@ -316,29 +314,29 @@ const CountryPieChart: React.FC = () => {
                     series={[
                         {
                             data: newPieData,
-                            highlightScope: { faded: 'global', highlighted: 'item' },
-                            faded: { innerRadius: 30, additionalRadius: -30, color: 'gray' },
+                            // use the correct highlight key name (fade) and remove unknown series props
+                            highlightScope: { fade: 'global', highlight: 'item' },
                             innerRadius: 80, outerRadius: 120, paddingAngle: 3, cornerRadius: 5,
-                            arcLabel: ({ value }) => `${value}%`, arcLabelMinAngle: 45, 
+                            arcLabel: ({ value }: any) => `${value}%`, arcLabelMinAngle: 45, 
                         },
                     ]}
                     height={300}
                     slotProps={{
                         legend: {
-                            direction: 'column', position: { vertical: 'bottom', horizontal: 'left' },
-                            padding: 10, labelStyle: { fontSize: 12, lineHeight: 1.5 },
+                            // align with library types: use 'vertical' and start/end positions
+                            direction: 'vertical', position: { vertical: 'bottom', horizontal: 'start' },
                             itemMarkHeight: 10, itemMarkWidth: 10,
-                            itemContent: (params) => (
+                            itemContent: (params: any) => (
                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                                     <span style={{ fontSize: '1.2em' }}>{countryFlags[params.label] || '❓'}</span>
-                                    <Typography variant="body2">{params.label} - **{params.value}%**</Typography>
+                                    <Typography variant="body2">{params.label} - {params.value}%</Typography>
                                 </Box>
                             ),
                         },
                     }}
                 >
-                    <text x="50%" y="45%" textAnchor="middle" dominantBaseline="middle" fill="text.primary" style={{ fontSize: '1.8em', fontWeight: 'bold' }}> 234.3k </text>
-                    <text x="50%" y="55%" textAnchor="middle" dominantBaseline="middle" fill="text.secondary" style={{ fontSize: '0.9em' }}> Total Users </text>
+                    <text x="50%" y="45%" textAnchor="middle" dominantBaseline="middle" fill={theme.palette.text.primary} style={{ fontSize: '1.8em', fontWeight: 'bold' }}> 234.3k </text>
+                    <text x="50%" y="55%" textAnchor="middle" dominantBaseline="middle" fill={theme.palette.text.secondary} style={{ fontSize: '0.9em' }}> Total Users </text>
                 </PieChart>
             </Box>
         </Card>
@@ -350,8 +348,8 @@ const Sparkline: React.FC<{ data: ChartPoint[]; color: string; }> = ({ data, col
     <Box sx={{ width: 80, height: 20 }}>
         <LineChart
             dataset={data}
-            xAxis={[{ scaleType: 'point', dataKey: 'time', hide: true }]} 
-            yAxis={[{ hide: true }]}
+            xAxis={[{ scaleType: 'point', dataKey: 'time', tickLabelStyle: { display: 'none' } }]}
+            yAxis={[{ tickLabelStyle: { display: 'none' } }]}
             series={[{ dataKey: "value", showMark: false, color: color, area: true }]}
             height={20}
             margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
@@ -523,7 +521,7 @@ const BigRevenueChart: React.FC<{ data: ChartPoint[] }> = ({ data }) => {
                     yAxis={[{ 
                         label: 'Revenue ($)', 
                         tickLabelStyle: { fill: theme.palette.text.secondary }, 
-                        valueFormatter: (value) => `${Math.round(value).toLocaleString()}$`,
+                        valueFormatter: (value: number | undefined) => `${Math.round(value ?? 0).toLocaleString()}$`,
                     }]}
                     series={[
                         { 

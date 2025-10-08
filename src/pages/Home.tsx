@@ -1,10 +1,11 @@
 // src/pages/Home.tsx
 import * as React from 'react';
-import { Box, Typography, Grid } from '@mui/material';
+import { Box, Typography} from '@mui/material';
 import Breadcrumbs from "@mui/material/Breadcrumbs";
 // 💡 هنا سيتم استيراد وعرض مكوناتك الرسومية (Charts)
 import StatsCards from '../components/StatsCards'; 
 import PageAnalyticsSidebar from '../components/PageAnalyticsSidebar'; 
+import Grid from '@mui/material/Grid';
 
 // 🚨 ملاحظة: يجب أن تكون مسارات الاستيراد لمكوناتك صحيحة
 

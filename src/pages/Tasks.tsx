@@ -6,7 +6,6 @@ import {
     Paper, 
     Button, 
     useTheme, 
-    Breadcrumbs,
     Chip,
     Avatar,
     IconButton,
@@ -21,8 +20,8 @@ import {
     FormControl,
     InputLabel,
     Stack,
-    Grid, // **مستخدم للتقسيم**
 } from '@mui/material';
+import Grid from '@mui/material/Grid';
 import type { 
     GridColDef, 
     GridRenderCellParams, 
@@ -193,10 +192,10 @@ const Tasks: React.FC = () => {
 
     const [newTaskData, setNewTaskData] = React.useState<Omit<Task, 'id' | 'dueDate'>>({
         title: '',
+        description: '',
         status: 'Open',
         priority: 'Medium',
         assignedTo: '',
-        // description تم إزالته من Omit لتسهيل الإضافة في النموذج
     });
     const [newDescription, setNewDescription] = React.useState('');
     const [newDueDate, setNewDueDate] = React.useState(new Date().toISOString().slice(0, 10));
@@ -204,13 +203,16 @@ const Tasks: React.FC = () => {
     const handleOpenDialog = () => setOpenDialog(true);
     const handleCloseDialog = () => {
         setOpenDialog(false);
-        setNewTaskData({ title: '', status: 'Open', priority: 'Medium', assignedTo: '' });
+        setNewTaskData({ title: '', description: '', status: 'Open', priority: 'Medium', assignedTo: '' });
         setNewDescription('');
         setNewDueDate(new Date().toISOString().slice(0, 10));
     };
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | { name?: string; value: unknown }>) => {
-        const { name, value } = e.target as { name: string; value: string | TaskStatus | TaskPriority };
+    // Accept generic event shape from MUI Select/TextField to avoid type incompatibilities
+    const handleChange = (e: any) => {
+        const target = e.target as { name?: string; value: any };
+        const { name, value } = target;
+        if (!name) return;
         setNewTaskData(prev => ({ ...prev, [name]: value }));
     };
 
@@ -224,9 +226,12 @@ const Tasks: React.FC = () => {
         
         const newTask: Task = {
             id: maxId + 1,
-            ...newTaskData as Omit<Task, 'id' | 'description' | 'dueDate'>, // تأكيد النوع
+            title: newTaskData.title,
             description: newDescription,
+            status: newTaskData.status,
+            priority: newTaskData.priority,
             dueDate: newDueDate,
+            assignedTo: newTaskData.assignedTo,
         };
         
         setTasks(prev => [...prev, newTask]);
@@ -250,40 +255,49 @@ const Tasks: React.FC = () => {
             field: 'assignedTo', 
             headerName: 'Assigned To', 
             width: 150,
-            renderCell: (params: GridRenderCellParams<Task, string>) => (
-                <Chip
-                    avatar={<Avatar>{params.value.charAt(0)}</Avatar>}
-                    label={params.value}
-                    size="small"
-                    variant="outlined"
-                    sx={{ fontWeight: 500 }}
-                />
-            ),
+            renderCell: (params: GridRenderCellParams<Task, string>) => {
+                const label = String(params.value ?? '');
+                return (
+                    <Chip
+                        avatar={<Avatar>{label.charAt(0)}</Avatar>}
+                        label={label}
+                        size="small"
+                        variant="outlined"
+                        sx={{ fontWeight: 500 }}
+                    />
+                );
+            },
         },
         { 
             field: 'status', 
             headerName: 'Status', 
             width: 150,
-            renderCell: (params: GridRenderCellParams<Task, TaskStatus>) => (
-                <Chip
-                    label={params.value}
-                    size="small"
-                    sx={{ ...getStatusColor(params.value as TaskStatus, theme), fontWeight: 600 }}
-                />
-            ),
+            renderCell: (params: GridRenderCellParams<Task, TaskStatus>) => {
+                const val = String(params.value ?? 'Open') as TaskStatus;
+                return (
+                    <Chip
+                        label={val}
+                        size="small"
+                        sx={{ ...getStatusColor(val, theme), fontWeight: 600 }}
+                    />
+                );
+            },
         },
         { 
             field: 'priority', 
             headerName: 'Priority', 
             width: 120, 
-            renderCell: (params: GridRenderCellParams<Task, TaskPriority>) => (
-                <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                    <AccessTimeIcon sx={{ mr: 0.5, fontSize: '0.9rem', ...getPriorityColor(params.value as TaskPriority, theme) }} />
-                    <Typography variant="body2" sx={getPriorityColor(params.value as TaskPriority, theme)}>
-                        {params.value}
-                    </Typography>
-                </Box>
-            ),
+            renderCell: (params: GridRenderCellParams<Task, TaskPriority>) => {
+                const val = String(params.value ?? 'Medium') as TaskPriority;
+                return (
+                    <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                        <AccessTimeIcon sx={{ mr: 0.5, fontSize: '0.9rem', ...getPriorityColor(val, theme) }} />
+                        <Typography variant="body2" sx={getPriorityColor(val, theme)}>
+                            {val}
+                        </Typography>
+                    </Box>
+                );
+            },
         },
         { 
             field: 'dueDate', 
@@ -317,21 +331,8 @@ const Tasks: React.FC = () => {
                 pt: 0, 
                 width: '100%', 
                 flexGrow: 1, 
-                margin: "0 auto",
-                direction: 'ltr' 
             }}
-        > 
-            
-            <Breadcrumbs aria-label="breadcrumb" sx={{ mb: 3, fontSize: "0.9rem" }}>
-                <Typography sx={{ color: "text.secondary" }}>Dashboard</Typography>
-                <Typography sx={{ fontWeight: 600, color: "text.primary" }}>
-                    Tasks
-                </Typography>
-            </Breadcrumbs>
-
-            {/* ------------------------------------------- */}
-            {/* السكشن الأول (Section 1): إحصائيات حالة المهام (4 ديفز) */}
-            {/* ------------------------------------------- */}
+        >
             <Grid container spacing={3} sx={{ mb: 4 }}>
                 {/* ديف 1: Open Tasks */}
                 <Grid item xs={12} sm={6} md={3}>

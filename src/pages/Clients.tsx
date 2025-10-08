@@ -11,7 +11,6 @@ import {
     Avatar,
     IconButton,
     Menu,
-    MenuItem,
     Dialog,         // **جديد: لاستخدامه في النموذج**
     DialogTitle,    // **جديد**
     DialogContent,  // **جديد**
@@ -25,8 +24,8 @@ import {
 import type { 
     GridColDef, 
     GridRenderCellParams, 
-    GridRowParams 
-} from '@mui/x-data-grid'; 
+} from '@mui/x-data-grid';
+ 
 import { 
     DataGrid, 
     GridToolbarContainer,
@@ -353,7 +352,7 @@ const Clients: React.FC = () => {
                             name="status"
                             label="Status"
                             value={newClientData.status}
-                            onChange={handleChange}
+                          
                         >
                             <MuiMenuItem value={'Active'}>Active</MuiMenuItem>
                             <MuiMenuItem value={'Pending'}>Pending</MuiMenuItem>
